@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ROAD TO PTN — Every Dream Has a Journey.</title>
+  <meta name="description" content="Film pendek motivasi sinematik berdurasi 2 menit: ROAD TO PTN — The Dream We Fight For." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LAYAR PEMBUKA (OPENING SCREEN) -->
+  <section id="opening-screen" class="screen-overlay screen-opening" aria-label="Layar Pembuka">
+    <div class="cinematic-backdrop"></div>
+    <div class="cinematic-vignette"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <div class="opening-content">
+      <p class="eyebrow-tag">SHORT MOTIVATIONAL FILM &bull; 16:9 ULTRA HD EXPERIENCE</p>
+      <h1 class="film-title">ROAD TO PTN</h1>
+      <p class="film-subtitle">&ldquo;Every Dream Has a Journey.&rdquo;</p>
+
+      <div class="opening-actions">
+        <button id="btn-start" class="btn-primary" type="button" aria-label="Mulai Perjalanan dan Putar Film">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M8 5.14v14l11-7-11-7z"></path>
+            </svg>
+          </span>
+          <span>MULAI PERJALANAN</span>
+        </button>
+      </div>
+
+      <p class="opening-hint">
+        Disarankan menonton di layar penuh dengan audio aktif &bull; Tekan <kbd>Spasi</kbd> untuk Play / Pause
+      </p>
+    </div>
+  </section>
+
+  <!-- PEMUTAR FILM LAYAR PENUH 16:9 -->
+  <main id="player-shell" class="player-shell" aria-label="Pemutar Film Road To PTN">
+    <div id="video-stage" class="video-stage">
+      <video
+        id="film-video"
+        class="film-video"
+        preload="metadata"
+        playsinline
+        disablepictureinpicture
+      >
+        <source src="assets/video/road-to-ptn.mp4" type="video/mp4" />
+        Browser Anda tidak mendukung pemutaran video HTML5.
+      </video>
+
+      <!-- Track Audio Eksternal Tersinkronisasi -->
+      <audio id="audio-main" preload="auto" src="assets/audio/gadjah-mada-muda.mp3"></audio>
+      <audio id="audio-ambient" preload="auto" src="assets/audio/ambient-sound.mp3"></audio>
+
+      <!-- Indikator Loading -->
+      <div id="loading-indicator" class="loading-indicator hidden" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <span class="loading-text">Memuat tayangan sinematik...</span>
+      </div>
+
+      <!-- Umpan Balik Play/Pause Tengah Layar -->
+      <div id="center-feedback" class="center-feedback" aria-hidden="true"></div>
+
+      <!-- Panel Diagnostik Jika File MP4 Belum Ditempatkan di assets/video/ -->
+      <div id="missing-media-panel" class="missing-media-panel hidden" role="dialog" aria-labelledby="missing-title">
+        <div class="missing-card">
+          <span class="missing-badge">ASET VIDEO BELUM TERPASANG</span>
+          <h2 id="missing-title">File <code>assets/video/road-to-ptn.mp4</code> Tidak Ditemukan</h2>
+          <p class="missing-desc">
+            Website pemutar telah siap, namun file film 4K/Full HD berdurasi 2 menit belum berada di folder
+            <code>assets/video/road-to-ptn.mp4</code>. Anda dapat menempatkan file hasil render ke folder tersebut,
+            atau memilih file video &amp; audio langsung dari perangkat Anda untuk pengujian sekarang.
+          </p>
+
+          <div class="missing-actions">
+            <button id="btn-pick-video" class="btn-secondary" type="button">Pilih Video Lokal (.mp4)</button>
+            <button id="btn-pick-audio" class="btn-secondary" type="button">Pilih Audio Lokal (.mp3)</button>
+            <button id="btn-test-temp-score" class="btn-ghost" type="button">Uji Skor Instrumental Sementara</button>
+          </div>
+
+          <input id="input-pick-video" type="file" accept="video/mp4,video/webm,video/*" hidden />
+          <input id="input-pick-audio" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/*" hidden />
+        </div>
+      </div>
+
+      <!-- KONTROL PEMUTAR VIDEO -->
+      <div id="controls-overlay" class="controls-overlay">
+        <div class="controls-top">
+          <div class="top-title-group">
+            <span class="top-film-name">ROAD TO PTN</span>
+            <span class="top-film-sub">The Dream We Fight For</span>
+          </div>
+          <div id="audio-status-pill" class="audio-status-pill">Audio: Auto</div>
+        </div>
+
+        <div class="controls-bottom">
+          <!-- Progress Bar -->
+          <div
+            id="progress-container"
+            class="progress-container"
+            role="slider"
+            tabindex="0"
+            aria-label="Progress Video"
+            aria-valuemin="0"
+            aria-valuemax="120"
+            aria-valuenow="0"
+          >
+            <div class="progress-track">
+              <div id="progress-buffered" class="progress-buffered"></div>
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div id="progress-thumb" class="progress-thumb"></div>
+            <div id="progress-tooltip" class="progress-tooltip">00:00</div>
+          </div>
+
+          <!-- Baris Tombol Kontrol -->
+          <div class="controls-row">
+            <div class="controls-left">
+              <button id="btn-play" class="ctrl-btn" type="button" title="Play / Pause (Spasi)" aria-label="Play atau Pause">
+                <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+                <svg class="icon-pause hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+                </svg>
+              </button>
+
+              <button id="btn-replay" class="ctrl-btn" type="button" title="Putar Ulang dari Awal (R)" aria-label="Putar Ulang">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"></path>
+                </svg>
+              </button>
+
+              <div class="volume-group">
+                <button id="btn-mute" class="ctrl-btn" type="button" title="Mute / Unmute (M)" aria-label="Mute atau Unmute">
+                  <svg class="icon-vol-on" viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path>
+                  </svg>
+                  <svg class="icon-vol-off hidden" viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+                    <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"></path>
+                  </svg>
+                </button>
+                <input
+                  id="volume-slider"
+                  class="volume-slider"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value="0.9"
+                  aria-label="Volume Audio"
+                />
+              </div>
+
+              <div class="time-display" aria-label="Durasi Video">
+                <span id="time-current">00:00</span>
+                <span class="time-sep">/</span>
+                <span id="time-duration">02:00</span>
+              </div>
+            </div>
+
+            <div class="controls-right">
+              <!-- Pengaturan Sumber Audio -->
+              <div class="popover-wrapper">
+                <button id="btn-audio-menu" class="ctrl-btn ctrl-pill" type="button" aria-haspopup="true" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"></path>
+                  </svg>
+                  <span>Audio</span>
+                </button>
+                <div id="audio-menu-popover" class="menu-popover hidden" role="menu">
+                  <div class="popover-title">Sumber Soundtrack</div>
+                  <button class="menu-option active" data-audio-mode="auto" type="button" role="menuitem">
+                    Auto (MP3 Eksternal / Video)
+                  </button>
+                  <button class="menu-option" data-audio-mode="external" type="button" role="menuitem">
+                    Stems Eksternal (Gadjah Mada Muda)
+                  </button>
+                  <button class="menu-option" data-audio-mode="video" type="button" role="menuitem">
+                    Audio Bawaan Video (.mp4)
+                  </button>
+                  <button class="menu-option" data-audio-mode="temp-score" type="button" role="menuitem">
+                    Skor Orisinal Sementara (Web Audio)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pengaturan Kualitas Video -->
+              <div class="popover-wrapper">
+                <button id="btn-quality-menu" class="ctrl-btn ctrl-pill" type="button" aria-haspopup="true" aria-expanded="false">
+                  <span id="quality-label">4K / HD</span>
+                </button>
+                <div id="quality-menu-popover" class="menu-popover hidden" role="menu">
+                  <div class="popover-title">Resolusi Video</div>
+                  <button class="menu-option active" data-quality="primary" type="button" role="menuitem">
+                    Utama (road-to-ptn.mp4)
+                  </button>
+                  <button class="menu-option" data-quality="2160p" type="button" role="menuitem">
+                    2160p Ultra HD (4K)
+                  </button>
+                  <button class="menu-option" data-quality="1080p" type="button" role="menuitem">
+                    1080p Full HD
+                  </button>
+                  <button class="menu-option" data-quality="720p" type="button" role="menuitem">
+                    720p HD
+                  </button>
+                </div>
+              </div>
+
+              <!-- Layar Penuh -->
+              <button id="btn-fullscreen" class="ctrl-btn" type="button" title="Layar Penuh (F)" aria-label="Toggle Layar Penuh">
+                <svg class="icon-fs-enter" viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+                  <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"></path>
+                </svg>
+                <svg class="icon-fs-exit hidden" viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+                  <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYAR PENUTUP (ENDING SCREEN) -->
+      <section id="ending-screen" class="screen-overlay screen-ending hidden" aria-label="Layar Penutup">
+        <div class="cinematic-backdrop"></div>
+        <div class="cinematic-vignette"></div>
+        <div class="ending-content">
+          <p class="ending-quote">&ldquo;SAMPAI BERTEMU DI KAMPUS IMPIAN.&rdquo;</p>
+          <h2 class="ending-title">ROAD TO PTN</h2>
+          <p class="ending-sub">&ldquo;Your Future Starts Today.&rdquo;</p>
+          <button id="btn-replay-end" class="btn-primary" type="button">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"></path>
+              </svg>
+            </span>
+            <span>TONTON KEMBALI</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Notifikasi Status Singkat -->
+      <div id="status-toast" class="status-toast hidden" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
